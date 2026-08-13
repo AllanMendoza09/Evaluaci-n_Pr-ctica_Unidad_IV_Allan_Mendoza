@@ -1,5 +1,5 @@
-# Evaluación Práctica — Unidad IV — Paralelo B
-###Ingeniería de Requisitos (ISR-401) · UTEQ
+Evaluación Práctica — Unidad IV — Paralelo B
+Ingeniería de Requisitos (ISR-401) · UTEQ
 
 **Estudiante:** Mendoza Palma Allan Jeremy
 **Asignatura:** Ingeniería de Requisitos (ISR-401)
@@ -9,11 +9,11 @@
 
 ---
 
-##Descripción
+Descripción
 
 Este repositorio contiene el desarrollo de la **Prueba Práctica de la Unidad IV** (Validación, Gestión, Herramientas y Estándares de Requisitos), aplicada sobre el caso *Sistema de Reserva de Citas Médicas*. El documento entregable se redacta en **LaTeX** y se compila a **PDF**, incluyendo los modelos UML (clases, actividades y máquina de estados), la verificación cruzada entre modelos y la especificación de requisitos con esquema de atributos, siguiendo los estándares ISO/IEC/IEEE 29148:2018 e ISO/IEC 25010:2023.
 
-##Estructura del repositorio
+Estructura del repositorio
 
 ```
 .
@@ -26,7 +26,7 @@ Este repositorio contiene el desarrollo de la **Prueba Práctica de la Unidad IV
 
 > El archivo principal **no requiere** un archivo `.bib` externo: no utiliza `\bibliography{}` ni citas cruzadas, por lo que **no es necesario ejecutar `bibtex`** para obtener el PDF completo.
 
-## ⚙️ Dependencias
+Dependencias
 
 Para compilar el documento se necesita una distribución de LaTeX completa (recomendado: **TeX Live** en Linux/macOS o **MiKTeX** en Windows) que incluya los siguientes paquetes:
 
@@ -62,7 +62,7 @@ sudo apt-get install texlive-latex-extra texlive-pictures texlive-fonts-extra
 
 En **MiKTeX** (Windows), las dependencias se resuelven automáticamente al compilar (instalación de paquetes on-the-fly).
 
-## ▶️ Instrucciones de compilación
+Instrucciones de compilación
 
 **Compilador:** `pdflatex`
 **Archivo principal:** `EVALUACION_PRACTICA_U4_ALLAN_MENDOZA.tex`
@@ -86,7 +86,7 @@ En **MiKTeX** (Windows), las dependencias se resuelven automáticamente al compi
 
 > No se requiere ejecutar `bibtex` en este documento, ya que no contiene una bibliografía asociada.
 
-##Contenido del documento
+Contenido del documento
 
 | Actividad | Descripción |
 |---|---|
