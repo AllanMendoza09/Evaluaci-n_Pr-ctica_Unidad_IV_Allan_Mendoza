@@ -1,0 +1,451 @@
+% =====================================================================
+%  Ingenieria de Requisitos (ISR-401) -- UTEQ
+%  Facultad de Ciencias de la Ingenieria -- Carrera de Ingenieria de Software
+%  PRUEBA PRACTICA -- UNIDAD IV: Validacion, Gestion, Herramientas y Estandares
+%  PARALELO B -- Caso: Sistema de Reserva de Citas Medicas.
+%  Modalidad: individual, en clase, con repositorio.
+%  Documento autonomo compilable. Formato tipo libro, A4.
+%  Compilacion:  pdflatex main -> bibtex main -> pdflatex main -> pdflatex main
+% =====================================================================
+\documentclass[11pt,a4paper,oneside]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Nombres en espanol sin depender de babel-spanish (no instalado en todos los sistemas)
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{textcomp}
+
+\usepackage[a4paper,top=2.4cm,bottom=2.3cm,left=2.5cm,right=2.3cm,headheight=15pt]{geometry}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{shapes.multipart, shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{pdflscape}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=darkblue,citecolor=darkblue,urlcolor=midblue,
+	pdftitle={Prueba Practica Unidad IV - Paralelo B - Ingenieria de Requisitos ISR-401},
+	pdfauthor={Ing. Gleiston Guerrero - UTEQ}]{hyperref}
+\usepackage[most]{tcolorbox}
+
+% ── Paleta institucional ─────────────────────────────────────────────
+\definecolor{darkblue}{HTML}{1A3A5C}
+\definecolor{midblue}{HTML}{2E6DA4}
+\definecolor{gold}{HTML}{C8A951}
+\definecolor{lightgray}{HTML}{F2F2F2}
+\definecolor{rowgray}{HTML}{EEEEEE}
+\definecolor{softblue}{HTML}{EAF1F8}
+\definecolor{softred}{HTML}{F7E7E7}
+\definecolor{darkred}{HTML}{9C2A2A}
+\definecolor{softgreen}{HTML}{E7F1E7}
+
+% ── Interlineado y columnas ──────────────────────────────────────────
+\linespread{1.05}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% ── Encabezados ──────────────────────────────────────────────────────
+\titleformat{\section}{\sffamily\large\bfseries\color{darkblue}}{\thesection}{0.6em}{}
+	[\vspace{-5pt}{\color{gold!85}\rule{\linewidth}{1pt}}]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{midblue}}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\sffamily\color{darkblue}Prueba Pr\'actica\, \textbullet\, Unidad IV\, \textbullet\, Paralelo B}
+\fancyhead[R]{\footnotesize\sffamily\color{darkblue}Ingenier\'ia de Requisitos\, \textbullet\, ISR-401}
+\fancyfoot[C]{\footnotesize\sffamily\color{darkblue}\thepage}
+
+\captionsetup{font=small,labelfont={bf,sf,color=darkblue},labelsep=period,skip=5pt}
+
+% ── Cajas ────────────────────────────────────────────────────────────
+\newtcolorbox{concepto}[1]{colback=softblue,colframe=darkblue,boxrule=0.6pt,arc=2.5pt,
+	left=7pt,right=7pt,top=5pt,bottom=5pt,fonttitle=\bfseries\sffamily\color{white},
+	coltitle=white,colbacktitle=darkblue,title={#1},breakable}
+\newtcolorbox{piso}[1]{colback=softred,colframe=darkred,boxrule=1pt,arc=2.5pt,
+	left=7pt,right=7pt,top=5pt,bottom=5pt,fonttitle=\bfseries\sffamily\color{white},
+	coltitle=white,colbacktitle=darkred,title={#1},breakable}
+\newtcolorbox{tarea}[1]{colback=white,colframe=midblue,boxrule=0.7pt,arc=2pt,
+	left=7pt,right=7pt,top=5pt,bottom=5pt,fonttitle=\bfseries\sffamily\color{white},
+	coltitle=white,colbacktitle=midblue,title={#1},breakable}
+\newtcolorbox{hallazgo}[1]{colback=softgreen,colframe=darkblue,boxrule=0.6pt,arc=2.5pt,
+	left=7pt,right=7pt,top=5pt,bottom=5pt,fonttitle=\bfseries\sffamily\color{white},
+	coltitle=white,colbacktitle={green!35!black},title={#1},breakable}
+\newtcolorbox{pendiente}[1]{colback=gray!5,colframe=gray!55,boxrule=0.8pt,arc=2pt,
+	frame style/.style={draw=gray!55,dash pattern=on 4pt off 3pt},
+	left=7pt,right=7pt,top=28pt,bottom=28pt,fonttitle=\bfseries\sffamily\color{gray!70},
+	coltitle=gray!70,colbacktitle=gray!15,title={#1},breakable}
+
+\newcommand{\hd}[1]{\textbf{\small\sffamily #1}}
+\newcommand{\hm}[1]{\textbf{\small\sffamily #1}}
+\newcommand{\hg}[1]{\textbf{\small\sffamily #1}}
+
+% =====================================================================
+\begin{document}
+\sffamily
+
+% ── Portada breve / cabecera del instrumento ─────────────────────────
+\begin{center}
+	{\Large\bfseries\color{darkblue} UNIVERSIDAD T\'ECNICA ESTATAL DE QUEVEDO}\\[2pt]
+	{\normalsize\color{midblue} Facultad de Ciencias de la Ingenier\'ia \textbullet\ Carrera de Ingenier\'ia de Software}\\[6pt]
+	{\color{gold}\rule{0.9\linewidth}{1.2pt}}\\[6pt]
+	{\large\bfseries\color{darkblue} PRUEBA PR\'ACTICA --- UNIDAD IV \textbullet\ PARALELO B}\\[2pt]
+	{\normalsize\color{darkblue} Validaci\'on, Gesti\'on, Herramientas y Est\'andares de Requisitos}\\[2pt]
+	{\small\color{black} Asignatura: Ingenier\'ia de Requisitos (ISR-401) \quad\textbullet\quad Docente: Ing. Gleiston Guerrero, Mg.}
+\end{center}
+
+\vspace{2pt}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{2.6cm} X L{2.6cm} X@{}}
+	\hg{Estudiante}& Mendoza Palma Allan Jeremy & \hg{Fecha} & 12/08/2026\\
+	\hg{Modalidad} & Individual, en clase & \hg{Duraci\'on} & 120 minutos \\
+	\hg{Caso} & Sistema de Reserva de Citas M\'edicas & \hg{Ponderaci\'on} & 100 puntos (30 + 70) \\
+\end{tabularx}
+\end{center}
+
+\section{Desarrollo de la prueba pr\'actica}
+
+Esta secci\'on contiene el desarrollo efectivamente elaborado hasta el momento (P1--P5). Las actividades P6 a P10 se completar\'an en una entrega posterior.
+
+% ---------------------------------------------------------------------
+\subsection*{P1. Diagrama de clases UML}
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+  font=\small,
+  class/.style={
+    rectangle split, rectangle split parts=3, draw=black, thick,
+    rectangle split part align=left, align=left, text width=4.2cm,
+    rounded corners=1pt, inner sep=4pt
+  },
+  >=Stealth
+]
+
+\node[class] (Paciente) at (0,0) {
+  \centering\textbf{Paciente}
+  \nodepart{second}
+  \underline{cedula: String}\\
+  nombre: String\\
+  correo: String
+  \nodepart{third}
+  + solicitarCita(cupo: Cupo): Cita\\
+  + consultarHistorial(): List$\langle$Cita$\rangle$
+};
+
+\node[class, right=2.4cm of Paciente] (Cita) {
+  \centering\textbf{Cita}
+  \nodepart{second}
+  \underline{idCita: int}\\
+  fechaHora: DateTime\\
+  estado: EstadoCita
+  \nodepart{third}
+  + confirmar(): void\\
+  + cancelar(): void\\
+  + AtendidaMarcar(): void\\
+  + NoAsistidaMarcar(): void
+};
+
+\node[class, above right=1.1cm and 2.2cm of Cita] (Medico) {
+  \centering\textbf{M\'edico}
+  \nodepart{second}
+  \underline{codigo: String}\\
+  nombre: String\\
+  especialidad: String
+  \nodepart{third}
+  + consultarAgenda(): List$\langle$Cupo$\rangle$
+};
+
+\node[class, below right=1.1cm and 2.2cm of Cita] (Cupo) {
+  \centering\textbf{Cupo}
+  \nodepart{second}
+  \underline{idCupo: int}\\
+  fechaHora: DateTime\\
+  disponibilidad: Boolean
+  \nodepart{third}
+  + verificarDisponibilidad(): Boolean\\
+  + reservar(): void\\
+  + liberar(): void
+};
+
+\draw (Paciente) -- (Cita)
+  node[midway, above, font=\scriptsize] {solicita}
+  node[near start, below, font=\scriptsize] {1}
+  node[near end, below, font=\scriptsize] {0..*};
+
+\draw (Cita) -- (Medico)
+  node[midway, above, sloped, font=\scriptsize] {atendida por}
+  node[near start, below, sloped, font=\scriptsize] {0..*}
+  node[near end, below, sloped, font=\scriptsize] {1};
+
+\draw (Medico) -- (Cupo)
+  node[midway, right, font=\scriptsize] {posee}
+  node[near start, left, font=\scriptsize] {1}
+  node[near end, left, font=\scriptsize] {1..*};
+
+\draw (Cita) -- (Cupo)
+  node[midway, below, sloped, font=\scriptsize] {ocupa}
+  node[near start, above, sloped, font=\scriptsize] {1}
+  node[near end, above, sloped, font=\scriptsize] {0..1};
+
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Diagrama de clases UML --- Sistema de Reserva de Citas M\'edicas}
+\label{fig:p1-clases}
+\end{figure}
+\FloatBarrier
+
+% ---------------------------------------------------------------------
+\subsection*{P2. Diagrama de actividades UML}
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+  font=\small,
+  >=Stealth,
+  action/.style={rectangle, rounded corners=4pt, draw=black, thick,
+                 text width=3.4cm, align=center, minimum height=1cm},
+  decision/.style={diamond, draw=black, thick, aspect=2,
+                    text width=2.1cm, align=center, inner sep=2pt},
+  startstop/.style={circle, draw=black, thick, fill=black, minimum size=0.28cm},
+  finalnode/.style={circle, draw=black, thick, minimum size=0.5cm},
+  finalinner/.style={circle, draw=none, fill=black, minimum size=0.28cm}
+]
+
+% ---- Limites del diagrama y linea divisoria de carriles ----
+% Carril izquierdo: Paciente (x < -0.2)   |   Carril derecho: Sistema (x > -0.2)
+\draw[dashed, gray] (-4.6,1.6) -- (8.6,1.6);              % linea superior (encabezados)
+\draw[dashed, gray] (-0.2,1.6) -- (-0.2,-11.4);           % linea vertical entre carriles
+\node[font=\bfseries, anchor=south] at (-2.4,1.65) {Paciente};
+\node[font=\bfseries, anchor=south] at (4.0,1.65) {Sistema};
+
+% ---- Carril Paciente ----
+\node[startstop] (Inicio) at (-2.4,0.7) {};
+\node[action, text width=3.0cm] (Solicitar) at (-2.4,-1.3) {Solicitar cita\\ \footnotesize};
+
+% ---- Carril Sistema ----
+\node[action] (Verificar) at (3.4,-1.3) {Verificar\\disponibilidad};
+\node[decision] (Decision) at (3.4,-3.6) {\textquestiondown Cupo\\disponible?};
+
+\node[action] (Confirmar) at (1.6,-6.1) {Confirmar cita\\ \footnotesize};
+\node[action] (Notificar) at (6.2,-6.1) {Notificar no\\disponibilidad};
+\node[action] (Proponer) at (6.2,-8.0) {Proponer otro\\horario};
+
+\node[decision] (Merge) at (3.4,-9.6) {};
+\node[finalnode] (Fin) at (3.4,-11.1) {};
+\node[finalinner] at (Fin) {};
+
+% ---- Flujo ----
+\draw[->] (Inicio) -- (Solicitar);
+\draw[->] (Solicitar.east) -- (Verificar.west);
+\draw[->] (Verificar) -- (Decision);
+
+\draw[->] (Decision.south) |- node[above, pos=0.25, font=\scriptsize] {s\'i} (Confirmar.east);
+\draw[->] (Decision.east) -| node[above, pos=0.25, font=\scriptsize] {no} (Notificar.north);
+\draw[->] (Notificar) -- (Proponer);
+
+\draw[->] (Confirmar.south) |- (Merge.west);
+\draw[->] (Proponer.south) |- (Merge.east);
+\draw[->] (Merge) -- (Fin);
+
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Diagrama de actividades UML --- Proceso ``Agendar cita'' (con carriles Paciente / Sistema)}
+\label{fig:p2-actividades}
+\end{figure}
+\FloatBarrier
+
+% ---------------------------------------------------------------------
+\subsection*{P3. M\'aquina de estados UML}
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=0.92\linewidth}
+\begin{tikzpicture}[
+  font=\small,
+  >=Stealth,
+  state/.style={rectangle, rounded corners=6pt, draw=black, thick,
+                minimum width=2.6cm, minimum height=1cm, align=center},
+  finalstate/.style={rectangle, rounded corners=6pt, draw=black, thick,
+                minimum width=2.6cm, minimum height=1cm, align=center},
+  initial/.style={circle, fill=black, minimum size=0.22cm, inner sep=0pt},
+  finalnode/.style={circle, draw=black, thick, minimum size=0.5cm},
+  finalinner/.style={circle, fill=black, minimum size=0.22cm, inner sep=0pt}
+]
+
+\node[state] (Solicitada) at (0,0) {Solicitada};
+\node[state] (Confirmada) at (4.2,0) {Confirmada};
+
+\begin{scope}[on background layer]
+\node[draw, densely dashed, rounded corners=10pt, fit=(Solicitada)(Confirmada),
+      inner sep=0.5cm, label={[font=\scriptsize]above:En tr\'amite \{Solicitada, Confirmada\}}]
+      (SuperEstado) {};
+\end{scope}
+
+\node[finalstate] (Cancelada)   at (-3.4,-4.0) {Cancelada};
+\node[finalstate] (Atendida)    at (2.1,-4.0)  {Atendida};
+\node[finalstate] (NoAsistida)  at (7.6,-4.0)  {No asistida};
+
+\node[initial] (Inicio) at (2.1,2.0) {};
+\node[finalnode] (Fin) at (2.1,-6.6) {};
+\node[finalinner] at (Fin) {};
+
+\draw[->] (Inicio) -- (SuperEstado.north);
+
+\draw[->] (Solicitada) -- node[above, font=\scriptsize, align=center] {confirmar() [hay cupo]\\ \textit{/ cupo.reservar()}} (Confirmada);
+
+\draw[->] (SuperEstado.south west) .. controls +(0,-1) and +(1,1) .. node[left, font=\scriptsize, align=center, pos=0.55] {cancelar()\\ \textit{[estado $\neq$ Atendida]}\\ \textit{/ cupo.liberar()}} (Cancelada.north);
+
+\draw[->] (Confirmada.south) .. controls +(0,-1) and +(0,1) .. node[right, font=\scriptsize, pos=0.5] {atenderCita()} (Atendida.north);
+
+\draw[->] (Confirmada.east) .. controls +(2,0) and +(0,1) ..
+  node[right, font=\scriptsize, align=center, pos=0.55] {marcarNoAsistida()\\ \textit{[fecha pasada]}} (NoAsistida.north);
+
+\draw[->] (Cancelada.south) .. controls +(0,-1) and +(-2,0) .. (Fin.west);
+\draw[->] (Atendida.south) -- (Fin.north);
+\draw[->] (NoAsistida.south) .. controls +(0,-1) and +(2,0) .. (Fin.east);
+
+\node[font=\scriptsize, below=0.2cm of Fin] {Estado final de aceptaci\'on};
+
+\end{tikzpicture}
+\end{adjustbox}
+\caption{M\'aquina de estados UML --- Ciclo de vida de la clase \texttt{Cita}}
+\label{fig:p3-estados}
+\end{figure}
+\FloatBarrier
+
+% ---------------------------------------------------------------------
+\subsection*{P4. Consistencia entre las tres perspectivas}
+
+\begin{table}[H]
+	\centering
+	\caption{Verificaci\'on cruzada P1--P2--P3.}
+	\label{tab:p4-cruzada}
+	\scriptsize
+	\begin{tabularx}{\linewidth}{@{}L{2.1cm} L{2.6cm} L{3.6cm} X@{}}
+		\toprule
+		\hd{Evento (P3)} & \hd{Acci\'on (P2)} & \hd{Entidad / atributo (P1)} & \hd{Observaci\'on}\\
+		\midrule
+		--- (precon\-dici\'on) & Solicitar cita & \texttt{Cita} a\'un no existe & El paciente indica m\'edico y fecha\\
+		--- (precon\-dici\'on) & Verificar disponibilidad de cupo & \texttt{Cupo.veri\-fi\-car\-Dis\-po\-ni\-bi\-li\-dad()} & Consulta; no modifica datos\\
+		\texttt{confirmar()}\newline\textit{[hay cupo]} & Confirmar cita & \texttt{Cita.estado}$\to$Confirmada\newline\texttt{Cita.confirmar()}\newline\texttt{Cupo.reservar()} & \textbf{Defecto DEF-01 corregido}\\
+		--- & Notificar no disponibilidad\newline Proponer otro horario & (ninguna; no se crea \texttt{Cita}) & Consistente: sin evento porque el objeto \texttt{Cita} no llega a instanciarse\\
+		
+		\bottomrule
+	\end{tabularx}
+\end{table}
+\FloatBarrier
+
+% ---------------------------------------------------------------------
+\subsection*{P5. Especificaci\'on de requisitos con esquema de atributos}
+
+\subsubsection*{RF-01 --- Confirmar cita seg\'un disponibilidad de cupo}
+
+\begin{table}[H]
+	\centering
+	\small
+	\begin{tabularx}{\linewidth}{@{}L{3.4cm} X@{}}
+		\hd{Esquema de atributos} & \hd{RF-01}\\
+		\hg{Identificador} & RF-01\\
+		\hg{Prioridad} & Alta\\
+		\hg{Estado} & Validado\\
+		\hg{Fuente} & Caso pr\'actico, Secci\'on~2, p\'arrafo~1\\
+		\hg{Estabilidad} & Estable\\
+		\hg{Versi\'on} & 1.0\\
+		\hg{M\'etodo de verificaci\'on} & Prueba funcional: agendar con cupo disponible y con cupo no disponible; verificar el estado resultante de la cita y del cupo.\\
+	\end{tabularx}
+	\caption{Esquema de atributos --- RF-01}
+\end{table}
+\FloatBarrier
+
+\subsubsection*{RF-02 --- Cancelaci\'on de citas no atendidas}
+
+\begin{table}[H]
+	\centering
+	\small
+	\begin{tabularx}{\linewidth}{@{}L{3.4cm} X@{}}
+		\hd{Esquema de atributos} & \hd{RF-02}\\
+		\hg{Identificador} & RF-02\\
+		\hg{Prioridad} & Media\\
+		\hg{Estado} & Validado\\
+		\hg{Fuente} & Caso pr\'actico, Secci\'on~2, p\'arrafo~2\\
+		\hg{Estabilidad} & Estable\\
+		\hg{Versi\'on} & 1.0\\
+		\hg{M\'etodo de verificaci\'on} & Prueba funcional: cancelar una cita Confirmada y verificar que el cupo vuelve a estar disponible para otro paciente.\\
+	\end{tabularx}
+	\caption{Esquema de atributos --- RF-02}
+\end{table}
+\FloatBarrier
+
+\subsubsection*{RNF-01 --- Tiempo de respuesta al confirmar una cita}
+
+\textbf{Caracter\'istica ISO/IEC 25010:2023:} Eficiencia de desempe\~no $\to$ Comportamiento temporal.\\
+\textbf{M\'etrica:} Tiempo de respuesta (segundos), percentil~95, medido desde el env\'io de la solicitud hasta la confirmaci\'on de la cita.\\
+\textbf{Umbral:} $<3$~s en el percentil~95, con 50 solicitudes concurrentes.
+
+\begin{table}[H]
+	\centering
+	\small
+	\begin{tabularx}{\linewidth}{@{}L{3.4cm} X@{}}
+		\hm{Esquema de atributos} & \hm{RNF-01}\\
+		\hg{Identificador} & RNF-01\\
+		\hg{Prioridad} & Alta\\
+		\hg{Estado} & Propuesto\\
+		\hg{Fuente} & Caso pr\'actico, Secci\'on~2 (``el sistema debe registrar la cita con rapidez'')\\
+		\hg{Estabilidad} & Estable\\
+		\hg{Versi\'on} & 1.0\\
+		\hg{M\'etodo de verificaci\'on} & Prueba de rendimiento (carga) con 50 usuarios concurrentes; medici\'on del percentil~95 del tiempo de respuesta.\\
+	\end{tabularx}
+	\caption{Esquema de atributos --- RNF-01}
+\end{table}
+\FloatBarrier
+
+\subsubsection*{RNF-02 --- Protecci\'on de datos personales del paciente}
+
+\textbf{Caracter\'istica ISO/IEC 25010:2023:} Seguridad $\to$ Confidencialidad.\\
+\textbf{M\'etrica:} Porcentaje de comunicaciones cifradas; n\'umero de accesos no autorizados detectados.\\
+\textbf{Umbral:} 100\% de las comunicaciones bajo TLS~1.2 o superior; almacenamiento con AES-256.
+
+\begin{table}[H]
+	\centering
+	\small
+	\begin{tabularx}{\linewidth}{@{}L{3.4cm} X@{}}
+		\hm{Esquema de atributos} & \hm{RNF-02}\\
+		\hg{Identificador} & RNF-02\\
+		\hg{Prioridad} & Alta\\
+		\hg{Estado} & Propuesto\\
+		\hg{Fuente} & Caso pr\'actico, Secci\'on~2 (``proteger los datos personales del paciente'')\\
+		\hg{Estabilidad} & Estable\\
+		\hg{Versi\'on} & 1.0\\
+		\hg{M\'etodo de verificaci\'on} & Auditor\'ia de seguridad / prueba de penetraci\'on.\\
+	\end{tabularx}
+	\caption{Esquema de atributos --- RNF-02}
+\end{table}
+\FloatBarrier
+
+\end{document}
